@@ -1516,7 +1516,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   paddle: {fileID: 1905327678}
   ClickCooldownTime: 0
-  ClickCooldownTimeLimit: 1
+  ClickCooldownTimeLimit: 0.25
+  MouseWheelTurn: 15
 --- !u!50 &1905327683
 Rigidbody2D:
   serializedVersion: 5
