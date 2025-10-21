@@ -1514,7 +1514,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c45fd65c7e077c4d8c6e665eb0828f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  paddle: {fileID: 0}
+  paddle: {fileID: 1905327678}
   ClickCooldownTime: 0
   ClickCooldownTimeLimit: 1
 --- !u!50 &1905327683

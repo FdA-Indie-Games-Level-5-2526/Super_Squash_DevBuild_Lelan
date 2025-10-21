@@ -2,26 +2,33 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
+using TMPro;
 
 public class PaddleMouseActions : MonoBehaviour
 {
     public GameObject paddle;
     [SerializeField] private float ClickCooldownTime;
     [SerializeField] private float ClickCooldownTimeLimit;
+
+    private bool AvailableToClick = true;
     void Update()
     {
-        if (Input.GetMouseButtonDown(0))
+        if (Input.GetMouseButtonDown(0) && AvailableToClick == true)
         {
-            if (ClickCooldownTime >= ClickCooldownTimeLimit)
-            {
-                StartCoroutine(OnClick());
-                ClickCooldownTime = 0f;
-            }
-            else
-            {
-                ClickCooldownTime += Time.deltaTime;
-            }
+            ClickCooldownTime = 0f;
+            AvailableToClick = false;
+            StartCoroutine(OnClick());
         }
+        else
+        {
+            ClickCooldownTime += Time.deltaTime;
+        }
+
+        if (ClickCooldownTime >= ClickCooldownTimeLimit)
+        {
+            AvailableToClick = true;
+        }
+        
     }
 
 
