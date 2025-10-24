@@ -16,7 +16,7 @@ public class GameState : MonoBehaviour
         }
     }
 
-    void OnCollisionEnter2D(Collision2D collision) //goal isn't goaling
+    void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.name == "Ball")
         {
