@@ -21,6 +21,7 @@ public class GameState : MonoBehaviour
         if (collision.gameObject.name == "Ball")
         {
             SceneManager.LoadScene("TemplateLevel");
-        //}
+            Debug.Log("Finished Level");
+        }
     }
 }
