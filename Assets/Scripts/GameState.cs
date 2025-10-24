@@ -18,8 +18,8 @@ public class GameState : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision) //goal isn't goaling
     {
-        //if (other.tag == "Player")
-        //{
+        if (collision.gameObject.name == "Ball")
+        {
             SceneManager.LoadScene("TemplateLevel");
         //}
     }
