@@ -2,6 +2,7 @@ using Unity.VisualScripting;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 public class BallBehaviour : MonoBehaviour
 {
@@ -10,6 +11,21 @@ public class BallBehaviour : MonoBehaviour
     [SerializeField] private float MinVelocity;
 
     [SerializeField] private float MinBounce;
+
+
+    public GameObject canvas;
+    public bool isGameActive;
+
+    //public int PlayerLives; //public to reference in other scenes?
+
+    public void GameOver()
+    {
+        //if (int PlayerLives < 2)
+        isGameActive = false;
+        canvas.SetActive(true);
+        Time.timeScale = 0;
+        //else?
+    }
     private float sqrMaxVelocity; //helpful for performance
     private Rigidbody2D rb;
 
@@ -17,6 +33,8 @@ public class BallBehaviour : MonoBehaviour
     {
         SetMaxVelocity(MaxVelocity);
         rb = GetComponent<Rigidbody2D>();
+        isGameActive = true;
+        Time.timeScale = 1;
     }
 
     void SetMaxVelocity(float MaxVelocity) //Calculates square of max velocity
@@ -54,6 +72,11 @@ void OnCollisionEnter2D(Collision2D collision)
 
             //Vector2 velocity = collision.relativeVelocity; //Unsure what this does...
             // rb.linearVelocity = Vector2.Reflect(velocity, Vector2.right); //Allows ball to inherit paddle velocity, not what I want...
+        }
+        if (collision.gameObject.CompareTag("Death"))
+        {
+            //PlayerLives - 1;
+            GameOver();
         }
 }
 } 

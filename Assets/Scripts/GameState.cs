@@ -3,6 +3,7 @@ using UnityEngine.UIElements;
 using UnityEngine.SceneManagement;
 using UnityEditor.Callbacks;
 using Unity.VisualScripting;
+using TMPro;
 
 public class GameState : MonoBehaviour
 {
@@ -20,8 +21,14 @@ public class GameState : MonoBehaviour
     {
         if (collision.gameObject.name == "Ball")
         {
-            SceneManager.LoadScene("TemplateLevel");
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
             Debug.Log("Finished Level");
         }
+    }
+
+    public void RestartGame()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        Debug.Log("Restarted Game");
     }
 }
