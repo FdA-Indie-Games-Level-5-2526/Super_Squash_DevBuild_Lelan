@@ -26,9 +26,19 @@ public class GameState : MonoBehaviour
         }
     }
 
+    public void StartGame()
+    {
+        SceneManager.LoadScene("TemplateLevel");
+    }
+
     public void RestartGame()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         Debug.Log("Restarted Game");
+    }
+
+    public void ExitGame()
+    {
+        Application.Quit();
     }
 }
