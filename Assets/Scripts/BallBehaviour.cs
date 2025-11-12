@@ -64,7 +64,7 @@ void OnCollisionEnter2D(Collision2D collision)
                 Debug.Log("Too Slow!");
                 rb.AddForce(transform.up * MinBounce);
             }
-            if (rb.linearVelocity.sqrMagnitude > SquashVelocity)
+            if (rb.linearVelocity.sqrMagnitude > SquashVelocity) //make sure this DOESN'T lose a life.
             {
                 SceneManager.LoadScene("TemplateLevel"); //hi
                 Debug.Log("Squashed!");
