@@ -45,6 +45,11 @@ public class GameState : MonoBehaviour
         Debug.Log("Restarted Game");
     }
 
+    public void RestartLevel() //Restart current level from going too fast.
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex); //Reloads current scene
+    }
+
     public void QuitRun() //WQuit to title screen from results screen.
     {
         SceneManager.LoadScene("TitleScreen");

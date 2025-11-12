@@ -13,7 +13,8 @@ public class BallBehaviour : MonoBehaviour
     [SerializeField] private float MinBounce;
 
 
-    public GameObject canvas;
+    public GameObject GameOvercanvas;
+    public GameObject TooFastcanvas;
     public bool isGameActive;
 
     //public int PlayerLives; //public to reference in other scenes?
@@ -22,7 +23,7 @@ public class BallBehaviour : MonoBehaviour
     {
         //if (int PlayerLives < 2)
         isGameActive = false;
-        canvas.SetActive(true);
+        GameOvercanvas.SetActive(true);
         Time.timeScale = 0;
         //else?
     }
@@ -66,9 +67,12 @@ void OnCollisionEnter2D(Collision2D collision)
             }
             if (rb.linearVelocity.sqrMagnitude > SquashVelocity) //make sure this DOESN'T lose a life.
             {
-                SceneManager.LoadScene("TemplateLevel"); //hi
+                TooFastcanvas.SetActive(true);
+                Time.timeScale = 0;
                 Debug.Log("Squashed!");
             }
+            //TooFastcanvas.SetActive(true);
+                //Time.timeScale = 0;
 
             //Vector2 velocity = collision.relativeVelocity; //Unsure what this does...
             // rb.linearVelocity = Vector2.Reflect(velocity, Vector2.right); //Allows ball to inherit paddle velocity, not what I want...
