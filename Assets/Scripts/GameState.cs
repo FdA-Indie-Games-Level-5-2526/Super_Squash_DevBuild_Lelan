@@ -49,6 +49,7 @@ public class GameState : MonoBehaviour
     {
         SceneManager.LoadScene("TemplateLevel");
         Time.timeScale = 0; //doesn't work
+        Debug.Log("Time should stop");
         startcanvas.SetActive(true);
     }
 

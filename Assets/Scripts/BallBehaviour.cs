@@ -35,7 +35,7 @@ public class BallBehaviour : MonoBehaviour
         SetMaxVelocity(MaxVelocity);
         rb = GetComponent<Rigidbody2D>();
         isGameActive = true;
-        Time.timeScale = 1;
+        //Time.timeScale = 1;
     }
 
     void SetMaxVelocity(float MaxVelocity) //Calculates square of max velocity
