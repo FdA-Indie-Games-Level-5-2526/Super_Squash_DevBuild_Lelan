@@ -17,9 +17,9 @@ public class GameState : MonoBehaviour
 
     //void Start()
     //{
-        //Time.timeScale = 0; //For the 'press space to start' screen.
+    //Time.timeScale = 0; //For the 'press space to start' screen.
     //}
-    
+
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.Escape)) //Pausing
@@ -29,11 +29,27 @@ public class GameState : MonoBehaviour
         }
         if (Input.GetKeyDown(KeyCode.Space))
         {
-            if (startcanvas.activeSelf == true) //Starting up the levl
-            startcanvas.SetActive(false);
-            Time.timeScale = 1;
+            //SpaceToStart();
+            if (startcanvas.activeSelf == true)  //Starting up the level.
+            {
+                startcanvas.SetActive(false);
+                Time.timeScale = 1;
+            }
         }
     }
+
+    /*void SpaceToStart()
+    {
+        startcanvas.setActive = true;
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            if (startcanvas.activeSelf == true)  //Starting up the level.
+            {
+                startcanvas.SetActive(false);
+                Time.timeScale = 1;
+            }
+        }
+    } */
 
     void OnCollisionEnter2D(Collision2D collision) //Touching the goal/results screen.
     {
@@ -48,38 +64,42 @@ public class GameState : MonoBehaviour
     public void StartGame() //Begin game from the main menu.
     {
         SceneManager.LoadScene("TemplateLevel");
-        Time.timeScale = 0; //doesn't work
-        Debug.Log("Time should stop");
+        Time.timeScale = 0;
         startcanvas.SetActive(true);
+        //SpaceToStart(); //Brings up space to start screen directly after button press.
     }
 
     public void Resume()
     {
         pausecanvas.SetActive(false);
         Time.timeScale = 1;
+        //SpaceToStart();
     }
 
     public void NextLevel() //Next level from results screen
     {
         pausecanvas.SetActive(false); //setting pause canvas to false to avoid a bug where the player may come across an already paused level if they enter it again after exiting from it.
-        Time.timeScale = 1;
+        Time.timeScale = 0;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1); //Move onto the next scene in build order.
+        //SpaceToStart();
     }
 
     public void RestartGame() //Restart the game from results screen
     {
         pausecanvas.SetActive(false);
-        Time.timeScale = 1;
+        Time.timeScale = 0;
         SceneManager.LoadScene("TemplateLevel");
         Debug.Log("Restarted Game");
+        //SpaceToStart();
     }
 
-    public void RestartLevel() //Restart current level from going too fast.
+    public void RestartLevel() //Restart current level from going too fast. BUG: Level 2 doesn't trigger this for some reason
     {
         pausecanvas.SetActive(false);
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex); //Reloads current scene
         Time.timeScale = 0;
         startcanvas.SetActive(true); //to reshow start screen
+        //SpaceToStart();
     }
 
     public void QuitRun() //WQuit to title screen from results screen.
