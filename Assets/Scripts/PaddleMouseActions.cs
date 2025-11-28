@@ -30,7 +30,7 @@ public class PaddleMouseActions : MonoBehaviour
             AvailableToClick = false;
             StartCoroutine(OnClick()); */
             mousePosition = Camera.main.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y, paddle.transform.position.z));
-        rb.MovePosition(mousePosition);
+            rb.MovePosition(mousePosition);
             //rb.MoevPositionAndRotation, experiment with this maybe?
         
         /*else

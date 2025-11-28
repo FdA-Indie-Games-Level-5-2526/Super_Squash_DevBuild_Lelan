@@ -45,8 +45,8 @@ public class GameState : MonoBehaviour //This script handles pausing and other g
           //      startcanvas.SetActive(false);
          //       Time.timeScale = 1;
           //  }
-        }
-   // } 
+       // }
+    } 
 
     /*void SpaceToStart()
     {
