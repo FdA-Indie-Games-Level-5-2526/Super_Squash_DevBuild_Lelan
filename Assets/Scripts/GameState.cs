@@ -5,30 +5,40 @@ using UnityEditor.Callbacks;
 using Unity.VisualScripting;
 using TMPro;
 
-public class GameState : MonoBehaviour
+public class GameState : MonoBehaviour //This script handles pausing and other game states.
 {
     private Rigidbody2D rb;
     public GameObject goal;
+
+    public Transform paddle; //paddle, go button and camera is for the go button moving positions.
+    //Camera cam;
+
+    public Button GoButton;
 
     public GameObject resultscanvas;
     public GameObject startcanvas;
     public GameObject pausecanvas;
 
 
-    //void Start()
-    //{
-    //Time.timeScale = 0; //For the 'press space to start' screen.
-    //}
+    void Start()
+    {
+        //cam = GetComponent<Camera>();
+        Time.timeScale = 1;
+    }
 
     void Update()
     {
+        Vector2 screenPos = Camera.main.WorldToScreenPoint(paddle.position); //Use main camera to create screen coordinates for the paddle position.
         if (Input.GetKeyDown(KeyCode.Escape)) //Pausing
         {
             pausecanvas.SetActive(true);
             Time.timeScale = 0;
+            GoButton.transform.position = new Vector2(screenPos.x, screenPos.y); //Teleports go button to recorded paddle position when pausing.
+            Debug.Log("Paddle coordinates are " + screenPos.x + screenPos.y);
         }
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (Input.GetKeyDown(KeyCode.Space)) 
         {
+            Debug.Log("Space Pressed");
             //SpaceToStart();
             if (startcanvas.activeSelf == true)  //Starting up the level.
             {
@@ -72,7 +82,7 @@ public class GameState : MonoBehaviour
     public void Resume()
     {
         pausecanvas.SetActive(false);
-        Time.timeScale = 1;
+        startcanvas.SetActive(true);
         //SpaceToStart();
     }
 

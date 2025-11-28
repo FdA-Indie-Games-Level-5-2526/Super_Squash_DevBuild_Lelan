@@ -4816,6 +4816,7 @@ MonoBehaviour:
   MaxVelocity: 10
   MinVelocity: 20
   MinBounce: 500
+  BounceCount: 0
   GameOvercanvas: {fileID: 344165395}
   TooFastcanvas: {fileID: 318486008}
   isGameActive: 0
@@ -5245,6 +5246,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   goal: {fileID: 1131731886}
+  paddle: {fileID: 0}
   resultscanvas: {fileID: 1458233544}
   startcanvas: {fileID: 695345100}
   pausecanvas: {fileID: 656930561}
@@ -7422,10 +7424,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3834ab3eb2a95ed4ba839489a0736dbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  goal: {fileID: 0}
-  resultscanvas: {fileID: 0}
-  startcanvas: {fileID: 0}
-  pausecanvas: {fileID: 0}
+  goal: {fileID: 752124807}
+  paddle: {fileID: 1509999708}
+  resultscanvas: {fileID: 1458233544}
+  startcanvas: {fileID: 695345100}
+  pausecanvas: {fileID: 656930561}
 --- !u!1 &1762010395
 GameObject:
   m_ObjectHideFlags: 0

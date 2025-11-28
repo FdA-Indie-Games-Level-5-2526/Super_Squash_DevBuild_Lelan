@@ -772,7 +772,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -4068,6 +4068,7 @@ MonoBehaviour:
   MaxVelocity: 10
   MinVelocity: 20
   MinBounce: 500
+  BounceCount: 0
   GameOvercanvas: {fileID: 1118896918}
   TooFastcanvas: {fileID: 1463910141}
   isGameActive: 0
@@ -5820,6 +5821,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   goal: {fileID: 1713952756}
+  paddle: {fileID: 1905327681}
   resultscanvas: {fileID: 1573982007}
   startcanvas: {fileID: 1717730037}
   pausecanvas: {fileID: 1224605337}
@@ -7083,9 +7085,9 @@ CanvasRenderer:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 330585546}
   - {fileID: 410087041}
   - {fileID: 832575519}
+  - {fileID: 330585546}
   - {fileID: 720165483}
   - {fileID: 752124811}
   - {fileID: 1384991158}
