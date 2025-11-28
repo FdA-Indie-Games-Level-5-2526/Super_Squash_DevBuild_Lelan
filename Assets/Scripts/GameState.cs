@@ -1,5 +1,5 @@
 using UnityEngine;
-using UnityEngine.UIElements;
+using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using UnityEditor.Callbacks;
 using Unity.VisualScripting;
@@ -23,7 +23,7 @@ public class GameState : MonoBehaviour //This script handles pausing and other g
     void Start()
     {
         //cam = GetComponent<Camera>();
-        Time.timeScale = 1;
+        //Time.timeScale = 1;
     }
 
     void Update()
@@ -33,20 +33,20 @@ public class GameState : MonoBehaviour //This script handles pausing and other g
         {
             pausecanvas.SetActive(true);
             Time.timeScale = 0;
-            GoButton.transform.position = new Vector2(screenPos.x, screenPos.y); //Teleports go button to recorded paddle position when pausing.
+            GoButton.transform.position = new Vector2(screenPos.x, screenPos.y); //Teleports go button to recorded paddle position when pausing. DOESN'T WORK
             Debug.Log("Paddle coordinates are " + screenPos.x + screenPos.y);
         }
-        if (Input.GetKeyDown(KeyCode.Space)) 
-        {
-            Debug.Log("Space Pressed");
+        //if (Input.GetKeyDown(KeyCode.Space)) 
+       // {
+         //   Debug.Log("Space Pressed");
             //SpaceToStart();
-            if (startcanvas.activeSelf == true)  //Starting up the level.
-            {
-                startcanvas.SetActive(false);
-                Time.timeScale = 1;
-            }
+          //  if (startcanvas.activeSelf == true)  //Starting up the level.
+          //  {
+          //      startcanvas.SetActive(false);
+         //       Time.timeScale = 1;
+          //  }
         }
-    }
+   // } 
 
     /*void SpaceToStart()
     {
@@ -79,11 +79,17 @@ public class GameState : MonoBehaviour //This script handles pausing and other g
         //SpaceToStart(); //Brings up space to start screen directly after button press.
     }
 
-    public void Resume()
+    public void Resume() //I want this to bring up the start canvas.
     {
         pausecanvas.SetActive(false);
         startcanvas.SetActive(true);
         //SpaceToStart();
+    }
+
+    public void Go()
+    {
+        startcanvas.SetActive(false);
+        Time.timeScale = 1;
     }
 
     public void NextLevel() //Next level from results screen
@@ -94,7 +100,7 @@ public class GameState : MonoBehaviour //This script handles pausing and other g
         //SpaceToStart();
     }
 
-    public void RestartGame() //Restart the game from results screen
+    public void RestartGame() //Restart the game from results screen. Doesn't work correctly.
     {
         pausecanvas.SetActive(false);
         Time.timeScale = 0;
