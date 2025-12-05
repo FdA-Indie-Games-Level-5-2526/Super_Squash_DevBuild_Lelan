@@ -1,9 +1,5 @@
 using UnityEngine;
-using UnityEngine.UIElements;
 using UnityEngine.SceneManagement;
-using UnityEditor.Callbacks;
-using Unity.VisualScripting;
-using TMPro;
 
 public class GameState : MonoBehaviour
 {
