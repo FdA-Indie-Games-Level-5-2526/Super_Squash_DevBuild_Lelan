@@ -1,9 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
-using UnityEditor.Callbacks;
-using Unity.VisualScripting;
-using TMPro;
 
 public class GameState : MonoBehaviour //This script handles pausing and other game states.
 {
