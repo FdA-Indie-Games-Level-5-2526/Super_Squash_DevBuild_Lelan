@@ -63,17 +63,17 @@ public class BallBehaviour : MonoBehaviour
         if (collision.gameObject.name == "Paddle")
         {
             BounceCount++;
-            Debug.Log("Paddle Bounce!");
+            //Debug.Log("Paddle Bounce!");
             if (rb.linearVelocity.sqrMagnitude < MinVelocity)
             {
-                Debug.Log("Too Slow!");
+                //Debug.Log("Too Slow!");
                 rb.AddForce(transform.up * MinBounce);
             }
             if (rb.linearVelocity.sqrMagnitude > SquashVelocity) //make sure this DOESN'T lose a life.
             {
                 TooFastcanvas.SetActive(true);
                 Time.timeScale = 0;
-                Debug.Log("Squashed!");
+                //Debug.Log("Squashed!");
             }
             //TooFastcanvas.SetActive(true);
                 //Time.timeScale = 0;
@@ -90,22 +90,22 @@ public class BallBehaviour : MonoBehaviour
         {
             rb.gravityScale = 0;
         }
+        
     }
 
-    void OnCollisionStay2D(Collision2D collision)
-    {
-        if (collision.gameObject.CompareTag("ZeroGrav"))
-        {
-            Debug.Log("ZeroGrav activated");
-            rb.gravityScale = 0;
-            
-        }
-    }
 
 } 
 
 /*
-
+void OnCollisionStay2D(Collision2D collided)
+    {
+        if (collision.gameObject.CompareTag("ZeroGrav"))
+        {
+            Debug.Log("ZeroGrav activated");
+            rb.gravityScale = 0; //doesn't work!
+            
+        }
+    }
 
 
 
