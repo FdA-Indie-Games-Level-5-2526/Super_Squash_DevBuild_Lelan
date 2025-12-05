@@ -52,14 +52,14 @@ public class BallBehaviour : MonoBehaviour
         // v = rb.linearVelocity;
         if (rb.linearVelocity.sqrMagnitude > sqrMaxVelocity) //if velocity is higher than max velocity
         {
-            Debug.Log("Original Velocity =" + rb.linearVelocity);
+            //Debug.Log("Original Velocity =" + rb.linearVelocity);
             rb.linearVelocity = rb.linearVelocity.normalized * MaxVelocity; //normalise velocity, limit to max velocity?
-            Debug.Log("New Velocity =" + rb.linearVelocity);
+            //Debug.Log("New Velocity =" + rb.linearVelocity);
         }
     }
 
-void OnCollisionEnter2D(Collision2D collision)
-{
+    void OnCollisionEnter2D(Collision2D collision)
+    {
         if (collision.gameObject.name == "Paddle")
         {
             BounceCount++;
@@ -86,7 +86,22 @@ void OnCollisionEnter2D(Collision2D collision)
             //PlayerLives - 1;
             GameOver();
         }
-}
+        if (collision.gameObject.CompareTag("ZeroGrav"))
+        {
+            rb.gravityScale = 0;
+        }
+    }
+
+    void OnCollisionStay2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("ZeroGrav"))
+        {
+            Debug.Log("ZeroGrav activated");
+            rb.gravityScale = 0;
+            
+        }
+    }
+
 } 
 
 /*
