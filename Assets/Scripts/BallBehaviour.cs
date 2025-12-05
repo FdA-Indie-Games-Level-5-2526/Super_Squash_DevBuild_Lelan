@@ -1,4 +1,7 @@
 using UnityEngine;
+using TMPro;
+using System.Collections;
+using System;
 
 public class BallBehaviour : MonoBehaviour
 {
@@ -9,6 +12,9 @@ public class BallBehaviour : MonoBehaviour
     [SerializeField] private float MinBounce;
 
     public int BounceCount;
+    public TMP_Text BounceScore;
+    public float TimeBetweenBounces;
+    private float TimeSinceBounce;
 
 
     public GameObject GameOvercanvas;
@@ -42,6 +48,11 @@ public class BallBehaviour : MonoBehaviour
         sqrMaxVelocity = MaxVelocity * MaxVelocity;
     }
 
+    void Update()
+    {
+        TimeSinceBounce += Time.deltaTime;
+    }
+
     void FixedUpdate() //FixedUpdate is apparently better for rigidbody physics
     {
         // v = rb.linearVelocity;
@@ -57,7 +68,15 @@ public class BallBehaviour : MonoBehaviour
     {
         if (collision.gameObject.name == "Paddle")
         {
-            BounceCount++;
+            if (TimeSinceBounce > TimeBetweenBounces)
+            {
+                BounceCount++;
+                BounceScore.SetText("Bounces: " + BounceCount);
+                TimeSinceBounce = 0;
+            }
+
+            //BounceCount++;
+            //BounceScore.SetText("Bounces: " + BounceCount);
             //Debug.Log("Paddle Bounce!");
             if (rb.linearVelocity.sqrMagnitude < MinVelocity)
             {
@@ -87,7 +106,6 @@ public class BallBehaviour : MonoBehaviour
         }
         
     }
-
 
 } 
 
