@@ -13,6 +13,14 @@ public class BallBehaviour : MonoBehaviour
 
     public int BounceCount;
     public TMP_Text BounceScore;
+
+    public int SRankValue;
+    public int ARankValue;
+    public int BRankValue;
+    public int CRankValue;
+    public int DRankValue;
+
+    public TMP_Text RankText;
     public float TimeBetweenBounces;
     private float TimeSinceBounce;
 
@@ -21,7 +29,7 @@ public class BallBehaviour : MonoBehaviour
     public GameObject TooFastcanvas;
     public bool isGameActive;
 
-    //public int PlayerLives; //public to reference in other scenes?
+    //public int PlayerLives; //public to reference in other scenes
 
     public void GameOver()
     {
@@ -38,11 +46,11 @@ public class BallBehaviour : MonoBehaviour
     {
         SetMaxVelocity(MaxVelocity);
         rb = GetComponent<Rigidbody2D>();
-        isGameActive = true;
+        isGameActive = true; //Makes sure the game isn't paused when executed.
         //Time.timeScale = 1;
     }
 
-    void SetMaxVelocity(float MaxVelocity) //Calculates square of max velocity
+    void SetMaxVelocity(float MaxVelocity) //Calculates square of max velocity, for performance
     {
         this.MaxVelocity = MaxVelocity;
         sqrMaxVelocity = MaxVelocity * MaxVelocity;
@@ -50,7 +58,7 @@ public class BallBehaviour : MonoBehaviour
 
     void Update()
     {
-        TimeSinceBounce += Time.deltaTime;
+        TimeSinceBounce += Time.deltaTime; //Makes TimeSinceBounce float based on time.
     }
 
     void FixedUpdate() //FixedUpdate is apparently better for rigidbody physics
@@ -68,13 +76,12 @@ public class BallBehaviour : MonoBehaviour
     {
         if (collision.gameObject.name == "Paddle")
         {
-            if (TimeSinceBounce > TimeBetweenBounces)
+            if (TimeSinceBounce > TimeBetweenBounces) //If time beween bounces is less than a certain amount (cooldown to prevent several bounces)
             {
-                BounceCount++;
+                BounceCount++; //Adds 1 to the bounce count.
                 BounceScore.SetText("Bounces: " + BounceCount);
                 TimeSinceBounce = 0;
             }
-
             //BounceCount++;
             //BounceScore.SetText("Bounces: " + BounceCount);
             //Debug.Log("Paddle Bounce!");
@@ -104,7 +111,31 @@ public class BallBehaviour : MonoBehaviour
         {
             rb.gravityScale = 0;
         }
-        
+
+        if (BounceCount <= SRankValue) //Lower than bounces required to reach S rank limit. This is not in Update() for performance.
+        {
+            RankText.SetText("RANK: S"); //Change the inactive RankText to show a specific rank every time a bounce occurs.
+        }
+        if ((BounceCount > SRankValue) && (BounceCount <= ARankValue)) //Lower than S rank limit, higher than A rank limit.
+        {
+            RankText.SetText("Rank: A");
+        }
+        if ((BounceCount > ARankValue) && (BounceCount <= BRankValue))
+        {
+            RankText.SetText("Rank: B");
+        }
+        if ((BounceCount > BRankValue) && (BounceCount <= CRankValue))
+        {
+            RankText.SetText("Rank: C");
+        }
+        if ((BounceCount > CRankValue) && (BounceCount <= DRankValue))
+        {
+            RankText.SetText("Rank: D");
+        }
+        if (BounceCount > DRankValue)
+        {
+            RankText.SetText("Rank: F");
+        }
     }
 
 } 
