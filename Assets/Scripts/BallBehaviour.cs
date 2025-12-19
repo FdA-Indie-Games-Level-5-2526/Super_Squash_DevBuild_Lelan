@@ -26,18 +26,28 @@ public class BallBehaviour : MonoBehaviour
 
 
     public GameObject GameOvercanvas;
-    public GameObject TooFastcanvas;
+    public GameObject TooFastcanvas; //When the ball is squashed or hit too hard
+    public GameObject LostLifecanvas;
     public bool isGameActive;
 
-    //public int PlayerLives; //public to reference in other scenes
+    private int PlayerLives = 3; //public to reference in other scenes
+    public TMP_Text LivesText;
 
-    public void GameOver()
+    public void GameOver() //Processes that occur if the player's ball dies
     {
-        //if (int PlayerLives < 2)
-        isGameActive = false;
-        GameOvercanvas.SetActive(true);
-        Time.timeScale = 0;
-        //else?
+        if (PlayerLives < 2)
+        {
+            //PlayerLives -= 1;
+            isGameActive = false;
+            LostLifecanvas.SetActive(true);
+            Time.timeScale = 0;
+            LivesText.SetText("Lives: " + PlayerLives);
+        }
+        else if (PlayerLives > 1)
+        {
+            GameOvercanvas.SetActive(true);
+            Time.timeScale = 0;
+        }
     }
     private float sqrMaxVelocity; //helpful for performance
     private Rigidbody2D rb;
@@ -104,7 +114,7 @@ public class BallBehaviour : MonoBehaviour
         }
         if (collision.gameObject.CompareTag("Death"))
         {
-            //PlayerLives - 1;
+            PlayerLives =- 1;
             GameOver();
         }
         if (collision.gameObject.CompareTag("ZeroGrav"))
