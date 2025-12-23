@@ -30,7 +30,7 @@ public class BallBehaviour : MonoBehaviour
     public GameObject LostLifecanvas;
     public bool isGameActive;
 
-    private int PlayerLives = 3; //public to reference in other scenes
+    private int PlayerLives;
     public TMP_Text LivesText;
 
     public void GameOver() //Processes that occur if the player's ball dies
@@ -58,6 +58,8 @@ public class BallBehaviour : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         isGameActive = true; //Makes sure the game isn't paused when executed.
         //Time.timeScale = 1;
+        PlayerLives = 3;
+        //LivesText.SetText("Lives: " + PlayerLives); //Apparantly a null reference.
     }
 
     void SetMaxVelocity(float MaxVelocity) //Calculates square of max velocity, for performance
@@ -114,7 +116,7 @@ public class BallBehaviour : MonoBehaviour
         }
         if (collision.gameObject.CompareTag("Death"))
         {
-            PlayerLives =- 1;
+            PlayerLives -= 1;
             GameOver();
         }
         if (collision.gameObject.CompareTag("ZeroGrav"))
