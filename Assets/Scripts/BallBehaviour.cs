@@ -30,20 +30,20 @@ public class BallBehaviour : MonoBehaviour
     public GameObject LostLifecanvas;
     public bool isGameActive;
 
-    private int PlayerLives;
+    private int PlayerLives = 3;
     public TMP_Text LivesText;
 
     public void GameOver() //Processes that occur if the player's ball dies
     {
-        if (PlayerLives < 2)
+        if (PlayerLives > 1)
         {
             //PlayerLives -= 1;
+            LivesText.SetText("Lives: " + PlayerLives);
             isGameActive = false;
             LostLifecanvas.SetActive(true);
             Time.timeScale = 0;
-            LivesText.SetText("Lives: " + PlayerLives);
         }
-        else if (PlayerLives > 1)
+        else if (PlayerLives < 2)
         {
             GameOvercanvas.SetActive(true);
             Time.timeScale = 0;
@@ -58,7 +58,6 @@ public class BallBehaviour : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         isGameActive = true; //Makes sure the game isn't paused when executed.
         //Time.timeScale = 1;
-        PlayerLives = 3;
         //LivesText.SetText("Lives: " + PlayerLives); //Apparantly a null reference.
     }
 
@@ -116,7 +115,8 @@ public class BallBehaviour : MonoBehaviour
         }
         if (collision.gameObject.CompareTag("Death"))
         {
-            PlayerLives -= 1; //Want to subtract 1 life when hitting a death zone, currently doesn't function.
+            PlayerLives -= 1; //Want to subtract 1 life when hitting a death zone. Works, but is reset as soon as the level restarts.
+            Debug.Log("Lives left: " + PlayerLives);
             GameOver();
         }
         if (collision.gameObject.CompareTag("ZeroGrav"))
