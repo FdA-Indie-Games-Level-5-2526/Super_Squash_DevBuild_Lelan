@@ -116,7 +116,7 @@ public class BallBehaviour : MonoBehaviour
         }
         if (collision.gameObject.CompareTag("Death"))
         {
-            PlayerLives -= 1;
+            PlayerLives -= 1; //Want to subtract 1 life when hitting a death zone, currently doesn't function.
             GameOver();
         }
         if (collision.gameObject.CompareTag("ZeroGrav"))
