@@ -9,10 +9,10 @@ EditorBuildSettings:
     path: Assets/Scenes/TitleScreen.unity
     guid: c0f374346ff56834f9d6063765ee8da9
   - enabled: 1
-    path: Assets/Scenes/TemplateLevel.unity
+    path: Assets/Scenes/Level1.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
-    path: Assets/Scenes/Level1.unity
+    path: Assets/Scenes/Level2.unity
     guid: aa517a43e11589f4cb24bffbd40f2503
   - enabled: 1
     path: Assets/Scenes/WinScreen.unity
