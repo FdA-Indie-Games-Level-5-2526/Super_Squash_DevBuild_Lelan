@@ -30,10 +30,13 @@ public class BallBehaviour : MonoBehaviour
     public GameObject LostLifecanvas;
     public bool isGameActive;
 
-    private int PlayerLives = 3;
+    private static int PlayerLives = 3; //Static so it persists between scenes
     public TMP_Text LivesText;
 
-    public void GameOver() //Processes that occur if the player's ball dies
+    private float sqrMaxVelocity; //helpful for performance
+    private Rigidbody2D rb;
+
+    public void GameOver() //Processes that occur if the player's ball dies, if the player only has 1 life left, the game over sequence occurs.
     {
         if (PlayerLives > 1)
         {
@@ -49,8 +52,6 @@ public class BallBehaviour : MonoBehaviour
             Time.timeScale = 0;
         }
     }
-    private float sqrMaxVelocity; //helpful for performance
-    private Rigidbody2D rb;
 
     void Awake()
     {
@@ -58,7 +59,7 @@ public class BallBehaviour : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         isGameActive = true; //Makes sure the game isn't paused when executed.
         //Time.timeScale = 1;
-        //LivesText.SetText("Lives: " + PlayerLives); //Apparantly a null reference.
+        LivesText.SetText("Lives: " + PlayerLives); //Apparantly a null reference.
     }
 
     void SetMaxVelocity(float MaxVelocity) //Calculates square of max velocity, for performance
