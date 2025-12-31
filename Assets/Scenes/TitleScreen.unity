@@ -1214,7 +1214,7 @@ GameObject:
   - component: {fileID: 220799676}
   m_Layer: 0
   m_Name: ButtonWallEdges
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3186,7 +3186,7 @@ GameObject:
   - component: {fileID: 584874605}
   m_Layer: 0
   m_Name: Wall (3)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3452,7 +3452,7 @@ GameObject:
   - component: {fileID: 678624515}
   m_Layer: 0
   m_Name: CornerWall (1)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3880,7 +3880,7 @@ GameObject:
   - component: {fileID: 752124812}
   m_Layer: 0
   m_Name: Wall
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4042,7 +4042,7 @@ GameObject:
   - component: {fileID: 758700299}
   m_Layer: 0
   m_Name: Wall (2)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4208,7 +4208,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &767759965
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4226,7 +4226,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -257}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &767759966
@@ -4324,7 +4324,7 @@ GameObject:
   - component: {fileID: 776262162}
   m_Layer: 0
   m_Name: ButtonWallEdges (2)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4783,6 +4783,7 @@ GameObject:
   - component: {fileID: 1052133116}
   - component: {fileID: 1052133115}
   - component: {fileID: 1052133119}
+  - component: {fileID: 1052133120}
   m_Layer: 0
   m_Name: Ball
   m_TagString: Untagged
@@ -4935,12 +4936,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e36a3d880ba4fa4b81f2190ef1caeaf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  pausecanvas: {fileID: 656930561}
   SquashVelocity: 10000
   MaxVelocity: 10
   MinVelocity: 20
   MinBounce: 500
   BounceCount: 0
   BounceScore: {fileID: 1249727990}
+  TotalRank: 0
+  TotalBounceScore: {fileID: 128996448}
   SRankValue: 0
   ARankValue: 1
   BRankValue: 2
@@ -4950,9 +4954,111 @@ MonoBehaviour:
   TimeBetweenBounces: 0.2
   GameOvercanvas: {fileID: 344165395}
   TooFastcanvas: {fileID: 318486008}
-  LostLifecanvas: {fileID: 0}
+  LostLifecanvas: {fileID: 695345100}
   isGameActive: 0
-  LivesText: {fileID: 0}
+  LivesText: {fileID: 1801027183}
+  bouncesound: {fileID: 8300000, guid: a3ee25068890cd64fa65ce3d3e8a8515, type: 3}
+  wallsound: {fileID: 8300000, guid: 6007a20e4061685458048cc969871572, type: 3}
+  deathsound: {fileID: 8300000, guid: ccc5d3cddebca714899f31724689a50a, type: 3}
+  LowPitchRange: 0.9
+  HighPitchRange: 1.1
+--- !u!82 &1052133120
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1052133114}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1065834242
 GameObject:
   m_ObjectHideFlags: 0
@@ -5116,7 +5222,7 @@ GameObject:
   - component: {fileID: 1099357475}
   m_Layer: 0
   m_Name: CornerWall (2)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5384,6 +5490,8 @@ MonoBehaviour:
   resultscanvas: {fileID: 1458233544}
   startcanvas: {fileID: 695345100}
   pausecanvas: {fileID: 656930561}
+  LivesText: {fileID: 207512254}
+  goalsound: {fileID: 8300000, guid: 379c9dd395ada4f4394f5f022093ccee, type: 3}
 --- !u!50 &1131731888
 Rigidbody2D:
   serializedVersion: 5
@@ -5541,7 +5649,7 @@ GameObject:
   - component: {fileID: 1159084265}
   m_Layer: 0
   m_Name: Wall (5)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6157,7 +6265,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4281479730
   m_fontColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -6170,7 +6278,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -6240,7 +6348,7 @@ GameObject:
   - component: {fileID: 1313954737}
   m_Layer: 0
   m_Name: ButtonWallEdges (3)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6760,7 +6868,7 @@ GameObject:
   - component: {fileID: 1509999709}
   m_Layer: 0
   m_Name: Wall (1)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6921,7 +7029,7 @@ GameObject:
   - component: {fileID: 1550190974}
   m_Layer: 0
   m_Name: CornerWall (3)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7059,7 +7167,7 @@ GameObject:
   - component: {fileID: 1570612336}
   m_Layer: 0
   m_Name: TitleBackWall
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7605,7 +7713,7 @@ GameObject:
   - component: {fileID: 1716843248}
   m_Layer: 0
   m_Name: ButtonWallEdges (1)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7836,6 +7944,8 @@ MonoBehaviour:
   resultscanvas: {fileID: 1458233544}
   startcanvas: {fileID: 695345100}
   pausecanvas: {fileID: 656930561}
+  LivesText: {fileID: 0}
+  goalsound: {fileID: 0}
 --- !u!1 &1762010395
 GameObject:
   m_ObjectHideFlags: 0
@@ -7870,8 +7980,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 394.2991, y: 84.64279}
+  m_AnchoredPosition: {x: -6, y: 0}
+  m_SizeDelta: {x: 204.5102, y: 42.321}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1762010397
 MonoBehaviour:
@@ -7893,10 +8003,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Postion your mouse and press space to start!
+  m_text: LOADING...
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 57eb44da577c97246944e128af950ed7, type: 2}
+  m_sharedMaterial: {fileID: 2070390348814450513, guid: 57eb44da577c97246944e128af950ed7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -7926,7 +8036,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 7
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
@@ -7958,7 +8068,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: -41.646614, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -8255,7 +8365,7 @@ GameObject:
   - component: {fileID: 1972912890}
   m_Layer: 0
   m_Name: Wall (4)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8549,7 +8659,7 @@ GameObject:
   - component: {fileID: 2054232648}
   m_Layer: 0
   m_Name: CornerWall
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

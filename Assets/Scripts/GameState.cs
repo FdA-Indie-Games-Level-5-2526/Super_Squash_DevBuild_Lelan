@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 public class GameState : MonoBehaviour //This script handles pausing and other game states.
 {
@@ -16,11 +17,18 @@ public class GameState : MonoBehaviour //This script handles pausing and other g
     public GameObject startcanvas;
     public GameObject pausecanvas;
 
+    public static int PlayerLives = 3; //Static so it persists between scenes. Need this to restart the game with 3 lives.
+    public TMP_Text LivesText;
+
+    private AudioSource source;
+    public AudioClip goalsound; //For hitting the goal
+
 
     void Start()
     {
         //cam = GetComponent<Camera>();
         //Time.timeScale = 1;
+        source = GetComponent<AudioSource>();
     }
 
     void Update()
@@ -62,6 +70,7 @@ public class GameState : MonoBehaviour //This script handles pausing and other g
     {
         if (collision.gameObject.name == "Ball")
         {
+            source.PlayOneShot(goalsound, 1.0f); //null reference
             Time.timeScale = 0;
             resultscanvas.SetActive(true);
             Debug.Log("Finished Level");
@@ -70,7 +79,7 @@ public class GameState : MonoBehaviour //This script handles pausing and other g
 
     public void StartGame() //Begin game from the main menu.
     {
-        SceneManager.LoadScene("TemplateLevel");
+        SceneManager.LoadScene("Level1");
         Time.timeScale = 0;
         startcanvas.SetActive(true);
         //SpaceToStart(); //Brings up space to start screen directly after button press.
@@ -97,14 +106,16 @@ public class GameState : MonoBehaviour //This script handles pausing and other g
         //SpaceToStart();
     }
 
-    public void RestartGame() //Restart the game from results screen. Doesn't work correctly.
+    /*public void RestartGame() //Restart the game from results screen. Doesn't work correctly.
     {
         pausecanvas.SetActive(false);
         Time.timeScale = 0;
-        SceneManager.LoadScene("TemplateLevel");
+        SceneManager.LoadScene("Level1");
         Debug.Log("Restarted Game");
         //SpaceToStart();
-    }
+        PlayerLives = 3; //According to THIS script, PlayerLives is 3, but in BallBehaviour it's still 0.
+        LivesText.SetText("Lives: 3");
+    } */
 
     public void RestartLevel() //Restart current level from going too fast. BUG: Level 2 doesn't trigger this for some reason
     {

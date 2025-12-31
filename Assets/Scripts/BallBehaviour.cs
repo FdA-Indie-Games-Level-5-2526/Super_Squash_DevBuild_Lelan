@@ -1,13 +1,14 @@
 using UnityEngine;
 using TMPro;
-using System.Collections;
-using System;
+using UnityEngine.SceneManagement;
 
 public class BallBehaviour : MonoBehaviour
 {
+    public GameObject pausecanvas;
     [SerializeField] private float SquashVelocity;
     [SerializeField] private float MaxVelocity;
     [SerializeField] private float MinVelocity;
+    private float sqrMaxVelocity; //helpful for performance
 
     [SerializeField] private float MinBounce;
 
@@ -32,27 +33,41 @@ public class BallBehaviour : MonoBehaviour
     public GameObject LostLifecanvas;
     public bool isGameActive;
 
-    private static int PlayerLives = 3; //Static so it persists between scenes
+    public static int PlayerLives = 3; //Static so it persists between scenes
     public TMP_Text LivesText;
-
-    private float sqrMaxVelocity; //helpful for performance
     private Rigidbody2D rb;
+
+    private AudioSource source; //Setting up source for audio
+    public AudioClip bouncesound; //Referencing bounce sound effect
+    public AudioClip wallsound; //For bouncing on a wall
+    public AudioClip deathsound; //For losing a life
+    public float LowPitchRange = 0.9f;
+    public float HighPitchRange = 1.1f;
 
     public void GameOver() //Processes that occur if the player's ball dies, if the player only has 1 life left, the game over sequence occurs.
     {
-        if (PlayerLives > 1)
+        if (PlayerLives >= 1)
         {
-            //PlayerLives -= 1;
             LivesText.SetText("Lives: " + PlayerLives);
             isGameActive = false;
             LostLifecanvas.SetActive(true);
             Time.timeScale = 0;
         }
-        else if (PlayerLives < 2)
+        else if (PlayerLives < 1)
         {
             GameOvercanvas.SetActive(true);
             Time.timeScale = 0;
         }
+    }
+    public void RestartGame() //Restart the game from results screen. Doesn't work correctly.
+    {
+        pausecanvas.SetActive(false);
+        Time.timeScale = 0;
+        SceneManager.LoadScene("Level1");
+        Debug.Log("Restarted Game");
+        //SpaceToStart();
+        PlayerLives = 3; //According to THIS script, PlayerLives is 3, but in BallBehaviour it's still 0.
+        LivesText.SetText("Lives: 3");
     }
 
     void Awake()
@@ -61,7 +76,8 @@ public class BallBehaviour : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         isGameActive = true; //Makes sure the game isn't paused when executed.
         //Time.timeScale = 1;
-        LivesText.SetText("Lives: " + PlayerLives); //Apparantly a null reference.
+        LivesText.SetText("Lives: " + PlayerLives);
+        source = GetComponent<AudioSource>();
     }
 
     void SetMaxVelocity(float MaxVelocity) //Calculates square of max velocity, for performance
@@ -92,6 +108,8 @@ public class BallBehaviour : MonoBehaviour
         {
             if (TimeSinceBounce > TimeBetweenBounces) //If time beween bounces is less than a certain amount (cooldown to prevent several bounces)
             {
+                source.PlayOneShot(bouncesound, 1.0f); //Play bounce sfx
+                source.pitch = Random.Range(LowPitchRange, HighPitchRange); //Randomise pitch for variety
                 BounceCount++; //Adds 1 to the bounce count.
                 BounceScore.SetText("Bounces: " + BounceCount);
                 TimeSinceBounce = 0;
@@ -118,6 +136,7 @@ public class BallBehaviour : MonoBehaviour
         }
         if (collision.gameObject.CompareTag("Death"))
         {
+            source.PlayOneShot(deathsound, 1.0f);
             PlayerLives -= 1; //Subtract 1 life when hitting a death zone.
             Debug.Log("Lives left: " + PlayerLives);
             GameOver();
@@ -125,6 +144,11 @@ public class BallBehaviour : MonoBehaviour
         if (collision.gameObject.CompareTag("ZeroGrav"))
         {
             rb.gravityScale = 0;
+        }
+        if (collision.gameObject.CompareTag("Wall"))
+        {
+            source.PlayOneShot(wallsound, 1.0f);
+            source.pitch = Random.Range(LowPitchRange, HighPitchRange);
         }
 
         if (BounceCount <= SRankValue) //Lower than bounces required to reach S rank limit. This is not in Update() for performance.
