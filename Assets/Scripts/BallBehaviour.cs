@@ -13,14 +13,16 @@ public class BallBehaviour : MonoBehaviour
 
     public int BounceCount;
     public TMP_Text BounceScore;
+    public int TotalRank; //For every rank, add a certain number of points to it's total. Certain thresholds give certain end ranks.
+    public TMP_Text TotalBounceScore; //Needs to only be used on the finish screen!
 
-    public int SRankValue;
+    public int SRankValue; //Number of bounces required to reach s rank
     public int ARankValue;
     public int BRankValue;
     public int CRankValue;
     public int DRankValue;
 
-    public TMP_Text RankText;
+    public TMP_Text RankText; //The text that shows up on the results screen to show player's rank
     public float TimeBetweenBounces;
     private float TimeSinceBounce;
 
@@ -116,7 +118,7 @@ public class BallBehaviour : MonoBehaviour
         }
         if (collision.gameObject.CompareTag("Death"))
         {
-            PlayerLives -= 1; //Want to subtract 1 life when hitting a death zone. Works, but is reset as soon as the level restarts.
+            PlayerLives -= 1; //Subtract 1 life when hitting a death zone.
             Debug.Log("Lives left: " + PlayerLives);
             GameOver();
         }
@@ -132,22 +134,48 @@ public class BallBehaviour : MonoBehaviour
         if ((BounceCount > SRankValue) && (BounceCount <= ARankValue)) //Lower than S rank limit, higher than A rank limit.
         {
             RankText.SetText("Rank: A");
+            TotalRank += 1; //Add 1 point to total rank score.
         }
         if ((BounceCount > ARankValue) && (BounceCount <= BRankValue))
         {
             RankText.SetText("Rank: B");
+            TotalRank += 2;
         }
         if ((BounceCount > BRankValue) && (BounceCount <= CRankValue))
         {
             RankText.SetText("Rank: C");
+            TotalRank += 3;
         }
         if ((BounceCount > CRankValue) && (BounceCount <= DRankValue))
         {
             RankText.SetText("Rank: D");
+            TotalRank += 4;
         }
         if (BounceCount > DRankValue)
         {
             RankText.SetText("Rank: F");
+            TotalRank += 5;
+        }
+
+        if (TotalRank <= 1) //Total rank score determines the final rank on final results screen.
+        {
+            TotalBounceScore.SetText("Final Rank: S");
+        }
+        if ((TotalRank > 1) && (TotalRank <= 3))
+        {
+            TotalBounceScore.SetText("Final Rank: A");
+        }
+        if ((TotalRank > 3) && (TotalRank <= 6))
+        {
+            TotalBounceScore.SetText("Final Rank: B");
+        }
+        if ((TotalRank > 6) && (TotalRank <= 10))
+        {
+            TotalBounceScore.SetText("Final Rank: C");
+        }
+        if ((TotalRank > 10) && (TotalRank <= 15))
+        {
+            TotalBounceScore.SetText("Final Rank: D");
         }
     }
 
@@ -163,8 +191,4 @@ void OnCollisionStay2D(Collision2D collided)
             
         }
     }
-
-
-
-
 */
