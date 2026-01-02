@@ -20,8 +20,10 @@ public class GameState : MonoBehaviour //This script handles pausing and other g
     public static int PlayerLives = 3; //Static so it persists between scenes. Need this to restart the game with 3 lives.
     public TMP_Text LivesText;
 
-    private AudioSource source;
+    private AudioSource source; //Where sound originates from
     public AudioClip goalsound; //For hitting the goal
+    public AudioClip buttonpresssound; //For pressing any button
+    public AudioClip pausesound; //For pausing the game
 
 
     void Start()
@@ -36,6 +38,7 @@ public class GameState : MonoBehaviour //This script handles pausing and other g
         Vector2 screenPos = Camera.main.WorldToScreenPoint(paddle.position); //Use main camera to create screen coordinates for the paddle position.
         if (Input.GetKeyDown(KeyCode.Escape)) //Pausing
         {
+            source.PlayOneShot(pausesound, 2.0f);
             pausecanvas.SetActive(true);
             Time.timeScale = 0;
             GoButton.transform.position = new Vector2(screenPos.x, screenPos.y); //Teleports go button to recorded paddle position when pausing. DOESN'T WORK
@@ -70,7 +73,8 @@ public class GameState : MonoBehaviour //This script handles pausing and other g
     {
         if (collision.gameObject.name == "Ball")
         {
-            source.PlayOneShot(goalsound, 1.0f); //null reference
+            source.PlayOneShot(goalsound, 1.0f); //Second parameter is volume.
+            source.pitch = Random.Range(0.9f, 1.1f); //Randomise pitch for variety.
             Time.timeScale = 0;
             resultscanvas.SetActive(true);
             Debug.Log("Finished Level");
@@ -79,6 +83,8 @@ public class GameState : MonoBehaviour //This script handles pausing and other g
 
     public void StartGame() //Begin game from the main menu.
     {
+        source.PlayOneShot(buttonpresssound, 1.0f);
+        source.pitch = Random.Range(1.3f, 1.5f);
         SceneManager.LoadScene("Level1");
         Time.timeScale = 0;
         startcanvas.SetActive(true);
@@ -87,6 +93,8 @@ public class GameState : MonoBehaviour //This script handles pausing and other g
 
     public void Resume() //I want this to bring up the start canvas.
     {
+        source.PlayOneShot(buttonpresssound, 1.0f);
+        source.pitch = Random.Range(1.3f, 1.5f);
         pausecanvas.SetActive(false);
         startcanvas.SetActive(true);
         //SpaceToStart();
@@ -94,12 +102,16 @@ public class GameState : MonoBehaviour //This script handles pausing and other g
 
     public void Go()
     {
+        source.PlayOneShot(buttonpresssound, 2.0f);
+        source.pitch = Random.Range(1.3f, 1.5f);
         startcanvas.SetActive(false);
         Time.timeScale = 1;
     }
 
     public void NextLevel() //Next level from results screen
     {
+        source.PlayOneShot(buttonpresssound, 1.0f);
+        source.pitch = Random.Range(1.3f, 1.5f);
         pausecanvas.SetActive(false); //setting pause canvas to false to avoid a bug where the player may come across an already paused level if they enter it again after exiting from it.
         Time.timeScale = 0;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1); //Move onto the next scene in build order.
@@ -119,6 +131,8 @@ public class GameState : MonoBehaviour //This script handles pausing and other g
 
     public void RestartLevel() //Restart current level from going too fast. BUG: Level 2 doesn't trigger this for some reason
     {
+        source.PlayOneShot(buttonpresssound, 1.0f);
+        source.pitch = Random.Range(0.9f, 1.1f);
         pausecanvas.SetActive(false);
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex); //Reloads current scene
         Time.timeScale = 0;
@@ -128,6 +142,8 @@ public class GameState : MonoBehaviour //This script handles pausing and other g
 
     public void QuitRun() //WQuit to title screen from results screen.
     {
+        source.PlayOneShot(buttonpresssound, 1.0f);
+        source.pitch = Random.Range(0.6f, 0.8f);
         pausecanvas.SetActive(false);
         Time.timeScale = 1;
         SceneManager.LoadScene("TitleScreen");

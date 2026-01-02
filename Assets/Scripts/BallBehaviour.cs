@@ -14,8 +14,9 @@ public class BallBehaviour : MonoBehaviour
 
     public int BounceCount;
     public TMP_Text BounceScore;
-    public int TotalRank; //For every rank, add a certain number of points to it's total. Certain thresholds give certain end ranks.
-    public TMP_Text TotalBounceScore; //Needs to only be used on the finish screen!
+    public TMP_Text ResultsBounceScore;
+    //public int TotalRank; //For every rank, add a certain number of points to it's total. Certain thresholds give certain end ranks.
+    //public TMP_Text TotalBounceScore; //Needs to only be used on the finish screen!
 
     public int SRankValue; //Number of bounces required to reach s rank
     public int ARankValue;
@@ -41,6 +42,7 @@ public class BallBehaviour : MonoBehaviour
     public AudioClip bouncesound; //Referencing bounce sound effect
     public AudioClip wallsound; //For bouncing on a wall
     public AudioClip deathsound; //For losing a life
+    public AudioClip buttonpresssound; //For the restart button
     public float LowPitchRange = 0.9f;
     public float HighPitchRange = 1.1f;
 
@@ -61,6 +63,8 @@ public class BallBehaviour : MonoBehaviour
     }
     public void RestartGame() //Restart the game from results screen. Doesn't work correctly.
     {
+        source.PlayOneShot(buttonpresssound, 1.0f);
+        source.pitch = Random.Range(0.9f, 1.1f);
         pausecanvas.SetActive(false);
         Time.timeScale = 0;
         SceneManager.LoadScene("Level1");
@@ -100,6 +104,7 @@ public class BallBehaviour : MonoBehaviour
             rb.linearVelocity = rb.linearVelocity.normalized * MaxVelocity; //normalise velocity, limit to max velocity?
             //Debug.Log("New Velocity =" + rb.linearVelocity);
         }
+        
     }
 
     void OnCollisionEnter2D(Collision2D collision)
@@ -112,6 +117,7 @@ public class BallBehaviour : MonoBehaviour
                 source.pitch = Random.Range(LowPitchRange, HighPitchRange); //Randomise pitch for variety
                 BounceCount++; //Adds 1 to the bounce count.
                 BounceScore.SetText("Bounces: " + BounceCount);
+                ResultsBounceScore.SetText("Bounces: " + BounceCount);
                 TimeSinceBounce = 0;
             }
             //BounceCount++;
@@ -154,34 +160,35 @@ public class BallBehaviour : MonoBehaviour
         if (BounceCount <= SRankValue) //Lower than bounces required to reach S rank limit. This is not in Update() for performance.
         {
             RankText.SetText("RANK: S"); //Change the inactive RankText to show a specific rank every time a bounce occurs.
+            //SRankCount += 1;
         }
         if ((BounceCount > SRankValue) && (BounceCount <= ARankValue)) //Lower than S rank limit, higher than A rank limit.
         {
             RankText.SetText("Rank: A");
-            TotalRank += 1; //Add 1 point to total rank score.
+            //TotalRank += 1; //Add 1 point to total rank score. These need to be added when reaching the goal.
         }
         if ((BounceCount > ARankValue) && (BounceCount <= BRankValue))
         {
             RankText.SetText("Rank: B");
-            TotalRank += 2;
+            //TotalRank += 2;
         }
         if ((BounceCount > BRankValue) && (BounceCount <= CRankValue))
         {
             RankText.SetText("Rank: C");
-            TotalRank += 3;
+            //TotalRank += 3;
         }
         if ((BounceCount > CRankValue) && (BounceCount <= DRankValue))
         {
             RankText.SetText("Rank: D");
-            TotalRank += 4;
+            //TotalRank += 4;
         }
         if (BounceCount > DRankValue)
         {
             RankText.SetText("Rank: F");
-            TotalRank += 5;
+            //TotalRank += 5;
         }
 
-        if (TotalRank <= 1) //Total rank score determines the final rank on final results screen.
+        /*if (TotalRank <= 1) //'Total rank score' determines the final rank on final results screen. This needs to happen only once when the player reaches the goal.
         {
             TotalBounceScore.SetText("Final Rank: S");
         }
@@ -201,11 +208,15 @@ public class BallBehaviour : MonoBehaviour
         {
             TotalBounceScore.SetText("Final Rank: D");
         }
+        if ((TotalRank > 15))
+        {
+            TotalBounceScore.SetText("Final Rank: F");
+        }
     }
 
 } 
 
-/*
+
 void OnCollisionStay2D(Collision2D collided)
     {
         if (collision.gameObject.CompareTag("ZeroGrav"))
@@ -216,3 +227,5 @@ void OnCollisionStay2D(Collision2D collided)
         }
     }
 */
+    }
+}
