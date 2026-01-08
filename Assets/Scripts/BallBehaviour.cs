@@ -43,6 +43,7 @@ public class BallBehaviour : MonoBehaviour
     public AudioClip wallsound; //For bouncing on a wall
     public AudioClip deathsound; //For losing a life
     public AudioClip buttonpresssound; //For the restart button
+    public AudioClip toofastsound; //For going too fast
     public float LowPitchRange = 0.9f;
     public float HighPitchRange = 1.1f;
 
@@ -130,6 +131,7 @@ public class BallBehaviour : MonoBehaviour
             }
             if (rb.linearVelocity.sqrMagnitude > SquashVelocity) //make sure this DOESN'T lose a life.
             {
+                source.PlayOneShot(toofastsound, 1.0f); //Play 'too fast' sound effect
                 TooFastcanvas.SetActive(true);
                 Time.timeScale = 0;
                 //Debug.Log("Squashed!");

@@ -430,7 +430,6 @@ MonoBehaviour:
   BounceCount: 0
   BounceScore: {fileID: 691739943}
   ResultsBounceScore: {fileID: 691739943}
-  TotalRank: 0
   SRankValue: 1
   ARankValue: 2
   BRankValue: 3
@@ -447,6 +446,7 @@ MonoBehaviour:
   wallsound: {fileID: 8300000, guid: 6007a20e4061685458048cc969871572, type: 3}
   deathsound: {fileID: 8300000, guid: ccc5d3cddebca714899f31724689a50a, type: 3}
   buttonpresssound: {fileID: 8300000, guid: 1bee4f252c967974f83c557a35fcf9fa, type: 3}
+  toofastsound: {fileID: 8300000, guid: 447e8077bde2b2742bf9c54d2c82d6d3, type: 3}
   LowPitchRange: 0.9
   HighPitchRange: 1.1
 --- !u!82 &180147974

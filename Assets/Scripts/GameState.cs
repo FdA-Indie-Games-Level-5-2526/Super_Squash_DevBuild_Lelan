@@ -152,5 +152,6 @@ public class GameState : MonoBehaviour //This script handles pausing and other g
     public void ExitGame() //Exit game from main menu.
     {
         Application.Quit();
+        Debug.Log("Quit!");
     }
 }
