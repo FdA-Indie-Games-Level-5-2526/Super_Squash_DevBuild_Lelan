@@ -879,8 +879,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -120, y: -195}
-  m_SizeDelta: {x: 200, y: 50}
+  m_AnchoredPosition: {x: -123.8, y: -161.4}
+  m_SizeDelta: {x: 260.7152, y: 90.5073}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &289339264
 MonoBehaviour:
@@ -902,7 +902,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: NULL RANK
+  m_text: Thanks for playing!
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 57eb44da577c97246944e128af950ed7, type: 2}
   m_sharedMaterial: {fileID: 2070390348814450513, guid: 57eb44da577c97246944e128af950ed7, type: 2}
@@ -967,7 +967,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: -22.690918, w: 4.830614}
+  m_margin: {x: 0, y: 0, z: -2.951889, w: 4.830614}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -1453,8 +1453,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: -0.7113, y: 56}
-  m_SizeDelta: {x: 314.2436, y: 30}
+  m_AnchoredPosition: {x: 9, y: 56}
+  m_SizeDelta: {x: 347.7645, y: 30}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &604200396
 MonoBehaviour:
@@ -1532,10 +1532,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: ba2c653b4f2f2604484ff674aab3776b, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
-  m_FillCenter: 1
+  m_FillCenter: 0
   m_FillMethod: 4
   m_FillAmount: 1
   m_FillClockwise: 1

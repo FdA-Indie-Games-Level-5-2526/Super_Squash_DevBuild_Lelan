@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using TMPro;
+using NUnit.Framework;
 
 public class GameState : MonoBehaviour //This script handles pausing and other game states.
 {
@@ -16,6 +17,7 @@ public class GameState : MonoBehaviour //This script handles pausing and other g
     public GameObject resultscanvas;
     public GameObject startcanvas;
     public GameObject pausecanvas;
+    //private bool ispaused; //Allows for unpausing with escape key too
 
     public static int PlayerLives = 3; //Static so it persists between scenes. Need this to restart the game with 3 lives.
     public TMP_Text LivesText;
@@ -31,32 +33,42 @@ public class GameState : MonoBehaviour //This script handles pausing and other g
         //cam = GetComponent<Camera>();
         //Time.timeScale = 1;
         source = GetComponent<AudioSource>();
+        //ispaused = false;
     }
 
     void Update()
     {
         Vector2 screenPos = Camera.main.WorldToScreenPoint(paddle.position); //Use main camera to create screen coordinates for the paddle position.
-        if (Input.GetKeyDown(KeyCode.Escape)) //Pausing
+        if (Input.GetKeyDown(KeyCode.Escape)/* && ispaused == false */) //Pausing
         {
+            //ispaused = true;
             source.PlayOneShot(pausesound, 2.0f);
             pausecanvas.SetActive(true);
             Time.timeScale = 0;
             GoButton.transform.position = new Vector2(screenPos.x, screenPos.y); //Teleports go button to recorded paddle position when pausing. DOESN'T WORK
             Debug.Log("Paddle coordinates are " + screenPos.x + screenPos.y);
         }
-        //if (Input.GetKeyDown(KeyCode.Space)) 
-       // {
-         //   Debug.Log("Space Pressed");
-            //SpaceToStart();
-          //  if (startcanvas.activeSelf == true)  //Starting up the level.
-          //  {
-          //      startcanvas.SetActive(false);
-         //       Time.timeScale = 1;
-          //  }
-       // }
+        /* if (Input.GetKeyDown(KeyCode.Escape) && ispaused == true) //these occur at exactly the same time!
+        {
+            //ispaused = false;
+            source.PlayOneShot(buttonpresssound);
+            pausecanvas.SetActive(false);
+            startcanvas.SetActive(true);
+            Debug.Log("Unpaused!");
+        }
+        if (Input.GetKeyDown(KeyCode.Space)) 
+        {
+            Debug.Log("Space Pressed");
+            SpaceToStart();
+            if (startcanvas.activeSelf == true)  //Starting up the level.
+            {
+                startcanvas.SetActive(false);
+                Time.timeScale = 1;
+            }
+        }
     } 
 
-    /*void SpaceToStart()
+    void SpaceToStart()
     {
         startcanvas.setActive = true;
         if (Input.GetKeyDown(KeyCode.Space))
@@ -66,8 +78,8 @@ public class GameState : MonoBehaviour //This script handles pausing and other g
                 startcanvas.SetActive(false);
                 Time.timeScale = 1;
             }
-        }
-    } */
+        } */
+    } 
 
     void OnCollisionEnter2D(Collision2D collision) //Touching the goal/results screen.
     {
